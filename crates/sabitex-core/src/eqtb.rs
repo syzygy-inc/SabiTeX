@@ -595,8 +595,8 @@ impl Eqtb {
                 self.table[i..i + run].fill(crate::memword::MemoryWord::from_bits(start));
             } else {
                 let mut v = start;
-                for k in i..i + run {
-                    self.table[k] = crate::memword::MemoryWord::from_bits(v);
+                for slot in &mut self.table[i..i + run] {
+                    *slot = crate::memword::MemoryWord::from_bits(v);
                     v = v.wrapping_add(delta);
                 }
             }

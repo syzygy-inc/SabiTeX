@@ -319,9 +319,7 @@ impl Engine {
         self.page_so_far[0] = self.eqtb.dimen_par(VSIZE_CODE); // page_goal
         self.page_max_depth = self.eqtb.dimen_par(MAX_DEPTH_CODE);
         self.page_so_far[7] = 0; // page_depth
-        for k in 1..=6 {
-            self.page_so_far[k] = 0;
-        }
+        self.page_so_far[1..=6].fill(0);
         self.least_page_cost = AWFUL_BAD;
         if self.eqtb.int_par(TRACING_PAGES_CODE) > 0 {
             self.begin_diagnostic();
