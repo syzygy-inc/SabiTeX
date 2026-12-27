@@ -1421,8 +1421,8 @@ impl Engine {
         for p in 0..=(self.hy.trie_ptr as usize) {
             self.hy.trie_hash[p] = 0; // trie_ref
         }
-        for p in 0..256 {
-            self.hy.trie_min[p] = p as i32 + 1;
+        for (p, m) in self.hy.trie_min[..256].iter_mut().enumerate() {
+            *m = p as i32 + 1;
         }
         self.hy.set_trie_link(0, 1);
         self.hy.trie_max = 0;
@@ -1435,8 +1435,8 @@ impl Engine {
             // etex.ch: pack all stored hyph_codes (avoiding location 1, to
             // distinguish lc_code values from patterns).
             if self.hy.trie_l[0] == 0 {
-                for p in 0..256 {
-                    self.hy.trie_min[p] = p as i32 + 2;
+                for (p, m) in self.hy.trie_min[..256].iter_mut().enumerate() {
+                    *m = p as i32 + 2;
                 }
             }
             let hr = self.hy.trie_r[0];
@@ -1446,9 +1446,7 @@ impl Engine {
         }
         // §958 (+ etex.ch): move the data into trie.
         if self.hy.trie_max == 0 {
-            for r in 0..=256 {
-                self.hy.trie[r] = MemoryWord::ZERO;
-            }
+            self.hy.trie[..=256].fill(MemoryWord::ZERO);
             self.hy.trie_max = 256;
         } else {
             if self.hy.trie_r[0] > 0 {

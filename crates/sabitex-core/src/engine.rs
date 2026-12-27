@@ -804,8 +804,8 @@ impl Engine {
         let du = self.mem.dyn_used;
         self.print_int(du);
         // etex.ch §1311: the sparse array roots (int_val..tok_val).
-        for k in 0..=5 {
-            w.i32(self.sa_root[k]);
+        for &root in &self.sa_root[..=5] {
+            w.i32(root);
         }
         let __b = w.buf.len();
         self.eqtb.dump(&mut w);
@@ -1020,8 +1020,8 @@ impl Engine {
         if let Some(t) = __t {
             eprintln!("UNDUMP mem: {:?}", t.elapsed());
         }
-        for k in 0..=5 {
-            self.sa_root[k] = r.i32()?;
+        for root in &mut self.sa_root[..=5] {
+            *root = r.i32()?;
         }
         // A14 probe: Instant::now() panics on wasm32-unknown-unknown,
         // so the clock only starts when the env var asks for it.

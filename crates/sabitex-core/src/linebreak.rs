@@ -782,9 +782,7 @@ impl Engine {
         let q = self.eqtb.glue_par(LEFT_SKIP_CODE);
         let r = self.eqtb.glue_par(RIGHT_SKIP_CODE);
         self.lb.background[1] = self.mem.width(q) + self.mem.width(r);
-        for k in 2..=5 {
-            self.lb.background[k] = 0;
-        }
+        self.lb.background[2..=5].fill(0);
         self.lb.background[2 + self.mem.stretch_order(q) as usize] = self.mem.stretch(q);
         self.lb.background[2 + self.mem.stretch_order(r) as usize] += self.mem.stretch(r);
         self.lb.background[6] = self.mem.shrink(q) + self.mem.shrink(r);
@@ -807,9 +805,7 @@ impl Engine {
         }
         // §834.
         self.lb.minimum_demerits = AWFUL_BAD;
-        for fc in 0..4 {
-            self.lb.minimal_demerits[fc] = AWFUL_BAD;
-        }
+        self.lb.minimal_demerits[..4].fill(AWFUL_BAD);
         // §848-§849: line-length parameters.
         let par_shape = self.eqtb.equiv(self.eqtb.lay.par_shape_loc);
         let hsize = self.eqtb.dimen_par(HSIZE_CODE);
